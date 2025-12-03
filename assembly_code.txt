@@ -1,0 +1,88 @@
+DATAS SEGMENT
+  main DB ?
+  a DB ?
+  b DB ?
+  c DB ?
+  t0 DB ?
+  d DB ?
+  t1 DB ?
+  t2 DB ?
+  t3 DB ?
+  t3 DB ?
+  t4 DB ?
+  t5 DB ?
+  t6 DB ?
+  t7 DB ?
+DATAS ENDS
+STACKS SEGMENT
+  STK DB 20 DUP (0)
+STACKS ENDS
+CODES SEGMENT
+  ASSUME CS:CODES,DS:DATAS,SS:STACKS
+START:
+  MOV AX,DATAS
+  MOV DS,AX
+  MOV SP,BP
+main PROC NEAR
+  MOV AL,[a]
+  ADD AL,[b]
+  MOV [t0],AL
+  MOV AL,[t0]
+  MOV [c],AL
+  MOV AL,[10]
+  MOV [t1],AL
+  MOV AL,[c]
+  ADD AL,[t1]
+  MOV [t2],AL
+  MOV AL,[t2]
+  MOV [d],AL
+  MOV AL,[2]
+  MOV BL,4
+  MUL BL
+  MOV CX,OFFSET arr
+  ADD CX,AX
+  MOV [t3],CX
+  MOV CX,1
+  MOV SI,OFFSET t3
+INIT_LOOP:
+  MOV BYTE PTR [SI],0
+  INC SI
+  LOOP INIT_LOOP
+  MOV CX,2
+  MOV SI,OFFSET t3
+INIT_LOOP:
+  MOV BYTE PTR [SI],0
+  INC SI
+  LOOP INIT_LOOP
+L0:
+L0:
+L0:
+L0:
+  MOV AL,[c]
+  MOV BL,[1]
+  CMP AL,BL
+  MOV [t4],0
+  JG SET_TRUE
+  JMP END_LOGIC
+SET_TRUE:
+  MOV [t4],1
+END_LOGIC:
+  MOV AL,[t4]
+  CMP AL,0
+  JE L1
+  MOV AL,[1]
+  MOV [c],AL
+  JMP L3
+L2:
+L3:
+  MOV AL,[c]
+  SUB AL,[1]
+  MOV [t7],AL
+  JMP L0
+L1:
+  MOV AL,[0]
+  RET
+  MOV AH,4CH
+  INT 21H
+CODES ENDS
+  END START

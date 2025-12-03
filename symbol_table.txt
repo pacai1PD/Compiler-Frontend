@@ -1,0 +1,15 @@
+NAME,TYPE,CAT,ADDR
+main,int,f,0
+a,int,v,4
+b,int,v,8
+c,int,v,12
+t0,int,v,16
+d,int,v,20
+t1,int,v,24
+t2,int,v,28
+t3,int,v,32
+t3,int,v,36
+t4,int,v,40
+t5,int,v,44
+t6,int,v,48
+t7,int,v,52
